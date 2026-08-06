@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crafty Green Agenda</title>
+<!-- Google Fonts for the scrapbook feel -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@700&family=Patrick+Hand&display=swap" rel="stylesheet">
+
+<style>
+/* Scrapbook Base & Grid Paper Texture */
+body {
+  font-family: 'Patrick Hand', cursive, sans-serif;
+  font-size: 1.2rem;
+  background-color: #e5f0e4;
+  background-image: 
+    linear-gradient(#d3e5d1 1.5px, transparent 1.5px),
+    linear-gradient(90deg, #d3e5d1 1.5px, transparent 1.5px);
+  background-size: 24px 24px;
+  color: #1b3d1c;
+  margin: 0;
+  padding: 20px 12px;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 25px;
+  position: relative;
+}
+
+h1 {
+  font-family: 'Kalam', cursive;
+  font-size: 2.8rem;
+  color: #1c5222;
+  margin: 0;
+  display: inline-block;
+  background: #c2ebc3;
+  padding: 6px 26px;
+  border-radius: 255px 15px 225px 15px/15px 225px 15px 255px;
+  box-shadow: 3px 3px 0px #1a3d1c, 6px 8px 12px rgba(0,0,0,0.15);
+  transform: rotate(-1.5deg);
+}
+
+header p {
+  font-size: 1.2rem;
+  margin-top: 10px;
+  color: #2e6035;
+}
+
+.notification-btn {
+  font-family: 'Kalam', cursive;
+  font-size: 1rem;
+  margin-top: 10px;
+  padding: 6px 16px;
+  background: #fff9c4;
+  border: 2px dashed #fbc02d;
+  color: #f57f17;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.notification-btn:hover {
+  transform: scale(1.05) rotate(-2deg);
+}
+
+main {
+  max-width: 800px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+/* Scrapbook Cards */
+.card {
+  background: #fcfdfa;
+  border: 2px dashed #92c494;
+  border-radius: 4px;
+  padding: 22px;
+  position: relative;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08), 0 6px 6px rgba(0, 0, 0, 0.05);
+}
+
+/* Washi Tape Effect */
+.card::before {
+  content: "";
+  position: absolute;
+  top: -12px;
+  left: 35%;
+  width: 120px;
+  height: 26px;
+  background-color: rgba(162, 212, 166, 0.75);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  transform: rotate(-2deg);
+  border-left: 2px dashed rgba(255,255,255,0.5);
+  border-right: 2px dashed rgba(255,255,255,0.5);
+}
+
+.card:nth-child(2)::before {
+  background-color: rgba(220, 237, 193, 0.85);
+  transform: rotate(2deg);
+  left: 45%;
+}
+
+h2 {
+  font-family: 'Kalam', cursive;
+  margin-top: 0;
+  color: #245728;
+  font-size: 1.8rem;
+}
+
+/* Form Controls Grid */
+.task-input-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.task-input-grid input, 
+.task-input-grid select,
+.custom-input {
+  font-family: 'Patrick Hand', cursive, sans-serif;
+  font-size: 1.15rem;
+  padding: 8px 12px;
+  border: 2px solid #81b883;
+  border-radius: 8px 18px 8px 14px/14px 8px 18px 8px;
+  background: #f4faf3;
+  color: #1b3d1c;
+  outline: none;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.task-input-grid input:focus,
+.task-input-grid select:focus,
+.custom-input:focus {
+  background: #ffffff;
+  border-color: #3b873e;
+}
+
+textarea.custom-input {
+  resize: vertical;
+  min-height: 70px;
+}
+
+.add-btn {
+  font-family: 'Kalam', cursive;
+  font-size: 1.3rem;
+  padding: 10px 24px;
+  border: none;
+  background: #4caf50;
+  color: #fff;
+  cursor: pointer;
+  border-radius: 255px 15px 225px 15px/15px 225px 15px 255px;
+  box-shadow: 2px 3px 0px #2e6b31;
+  transition: all 0.15s ease;
+  width: 100%;
+  margin-top: 5px;
+}
+
+.add-btn:hover {
+  background: #43a047;
+  transform: translateY(-2deg) rotate(1deg);
+  box-shadow: 3px 5px 0px #2e6b31;
+}
+
+/* Agenda Task Items */
+ul.task-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+ul.task-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 14px 16px;
+  background: #eef7ee;
+  border-left: 5px solid #66bb6a;
+  border-radius: 4px;
+  box-shadow: 2px 3px 6px rgba(0,0,0,0.06);
+  transition: transform 0.2s ease;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+ul.task-list li:nth-child(odd) {
+  transform: rotate(-0.4deg);
+  background: #f2f9f1;
+}
+
+ul.task-list li:nth-child(even) {
+  transform: rotate(0.5deg);
+  background: #eaf5e9;
+}
+
+.item-details {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 75%;
+}
+
+.item-title {
+  font-size: 1.3rem;
+  font-weight: bold;
+}
+
+.item-notes {
+  font-size: 1.05rem;
+  color: #3b633e;
+  background: rgba(255, 255, 255, 0.6);
+  padding: 6px 10px;
+  border-radius: 6px;
+  border-left: 3px solid #81c784;
+  white-space: pre-wrap;
+}
+
+.badges {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.badge {
+  display: inline-block;
+  font-family: 'Kalam', cursive;
+  font-size: 0.9rem;
+  padding: 2px 8px;
+  border-radius: 12px;
+  background: #c8e6c9;
+  color: #1b5e20;
+  border: 1px dashed #81c784;
+}
+
+.badge-type {
+  background: #e1bee7;
+  color: #4a148c;
+  border-color: #ce93d8;
+}
+
+.badge-occasion {
+  background: #ffe0b2;
+  color: #e65100;
+  border-color: #ffcc80;
+}
+
+.schedule-time {
+  font-size: 0.95rem;
+  color: #2e7d32;
+  font-weight: bold;
+}
+
+ul.task-list button {
+  font-family: 'Patrick Hand', cursive, sans-serif;
+  font-size: 1rem;
+  border: 2px solid #e57373;
+  background: #ffebee;
+  color: #c62828;
+  padding: 4px 12px;
+  border-radius: 15px 5px 15px 5px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+ul.task-list button:hover {
+  background: #ef5350;
+  color: #fff;
+  transform: rotate(3deg) scale(1.05);
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>My Green Agenda</h1>
+  <p>✂️ Notes, schedule & crafty plans 🌿</p>
+  <button id="enableNotifyBtn" class="notification-btn">🔔 Enable Phone/Browser Reminders</button>
+</header>
+
+<main>
+  <div class="card">
+    <h2>Add a new snippet</h2>
+    
+    <div class="task-input-grid">
+      <!-- Category Selector -->
+      <select id="taskType">
+        <option value="📌 Activity">📌 Activity</option>
+        <option value="📚 Homework">📚 Homework</option>
+        <option value="✏️ To-do">✏️ To-do</option>
+        <option value="🎈 Occasion">🎈 Occasion</option>
+      </select>
+
+      <!-- Occasion Tag Selector -->
+      <select id="taskOccasion">
+        <option value="🌿 Everyday">🌿 Everyday</option>
+        <option value="📆 Specific Date">📆 Specific Date</option>
+        <option value="🎉 Special Event">🎉 Special Event</option>
+        <option value="💼 Project">💼 Project</option>
+        <option value="🎂 Birthday">🎂 Birthday</option>
+        <option value="⏳ Deadline">⏳ Deadline</option>
+      </select>
+
+      <!-- Date Input -->
+      <input id="taskDate" type="date" title="Select Date" />
+
+      <!-- Time Input -->
+      <input id="taskTime" type="time" title="Select Time" />
+    </div>
+
+    <!-- Title Field -->
+    <div style="margin-bottom: 12px;">
+      <input id="taskText" class="custom-input" type="text" placeholder="What's happening? Write title here..." />
+    </div>
+
+    <!-- Notes Field -->
+    <div style="margin-bottom: 12px;">
+      <textarea id="taskNotes" class="custom-input" placeholder="Add extra notes, details, or reminders here..."></textarea>
+    </div>
+
+    <button id="addTaskBtn" class="add-btn">Stick it to Schedule!</button>
+  </div>
+
+  <div class="card">
+    <h2>Your Scrapbook Schedule</h2>
+    <ul id="taskList" class="task-list"></ul>
+  </div>
+</main>
+
+<script>
+const taskText = document.getElementById('taskText');
+const taskNotes = document.getElementById('taskNotes');
+const taskType = document.getElementById('taskType');
+const taskOccasion = document.getElementById('taskOccasion');
+const taskDate = document.getElementById('taskDate');
+const taskTime = document.getElementById('taskTime');
+const taskList = document.getElementById('taskList');
+const addTaskBtn = document.getElementById('addTaskBtn');
+const enableNotifyBtn = document.getElementById('enableNotifyBtn');
+
+// Load tasks from LocalStorage when page opens
+let tasks = JSON.parse(localStorage.getItem('scrapbookTasks')) || [];
+
+// Save tasks array to LocalStorage
+function saveTasksToStorage() {
+  localStorage.setItem('scrapbookTasks', JSON.stringify(tasks));
+}
+
+// Render all tasks from storage
+function renderTasks() {
+  taskList.innerHTML = '';
+  tasks.forEach((task, index) => {
+    const li = document.createElement('li');
+    
+    // Format Date and Time
+    let scheduleString = '';
+    if (task.dateVal || task.timeVal) {
+      let formattedDate = task.dateVal ? new Date(task.dateVal + 'T00:00:00').toLocaleDateString() : '';
+      let formattedTime = task.timeVal ? task.timeVal : '';
+      
+      if (formattedDate && formattedTime) {
+        scheduleString = `📅 ${formattedDate} at ⏰ ${formattedTime}`;
+      } else if (formattedDate) {
+        scheduleString = `📅 ${formattedDate}`;
+      } else {
+        scheduleString = `⏰ ${formattedTime}`;
+      }
+    }
+
+    li.innerHTML = `
+      <div class="item-details">
+        <div class="badges">
+          <span class="badge badge-type">${task.type}</span>
+          <span class="badge badge-occasion">${task.occasion}</span>
+        </div>
+        <span class="item-title">${task.text}</span>
+        ${task.notes ? `<div class="item-notes">📝 ${task.notes}</div>` : ''}
+        ${scheduleString ? `<span class="schedule-time">${scheduleString}</span>` : ''}
+      </div>
+    `;
+
+    const removeBtn = document.createElement('button');
+    removeBtn.textContent = '✖ Scrap it';
+    removeBtn.addEventListener('click', () => {
+      li.style.transform = 'scale(0.8) rotate(10deg)';
+      li.style.opacity = '0';
+      li.style.transition = 'all 0.2s ease';
+      setTimeout(() => {
+        tasks.splice(index, 1);
+        saveTasksToStorage();
+        renderTasks();
+      }, 200);
+    });
+
+    li.appendChild(removeBtn);
+    taskList.appendChild(li);
+    
+    // Setup notification trigger if task has date & time
+    if (task.dateVal && task.timeVal && Notification.permission === 'granted') {
+      const scheduledDateTime = new Date(`${task.dateVal}T${task.timeVal}`);
+      const timeDiff = scheduledDateTime.getTime() - new Date().getTime();
+      if (timeDiff > 0) {
+        setTimeout(() => {
+          new Notification(`Reminder: ${task.text}`, {
+            body: `${task.type} | ${task.occasion}\n${task.notes}`,
+            icon: '🌿'
+          });
+        }, timeDiff);
+      }
+    }
+  });
+}
+
+// Request Notification Permission
+enableNotifyBtn.addEventListener('click', () => {
+  if ('Notification' in window) {
+    Notification.requestPermission().then(permission => {
+      if (permission === 'granted') {
+        alert('🔔 Reminders enabled! You will receive notifications for scheduled tasks.');
+      } else {
+        alert('Notifications blocked or dismissed.');
+      }
+    });
+  } else {
+    alert('This browser does not support notifications.');
+  }
+});
+
+function addTask() {
+  const text = taskText.value.trim();
+  const notes = taskNotes.value.trim();
+  const type = taskType.value;
+  const occasion = taskOccasion.value;
+  const dateVal = taskDate.value;
+  const timeVal = taskTime.value;
+
+  if (!text) return;
+
+  const newTask = { text, notes, type, occasion, dateVal, timeVal };
+  tasks.push(newTask);
+  saveTasksToStorage();
+  renderTasks();
+
+  // Reset Inputs
+  taskText.value = '';
+  taskNotes.value = '';
+  taskDate.value = '';
+  taskTime.value = '';
+  taskText.focus();
+}
+
+addTaskBtn.addEventListener('click', addTask);
+
+// Initial Render on Page Load
+renderTasks();
+</script>
+
+</body>
+</html>
